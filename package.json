@@ -1,0 +1,32 @@
+{
+  "name": "ace-kit",
+  "version": "1.2.0",
+  "description": "Agent Context Engineering — less waste, fewer mistakes, faster coding with any AI coding agent.",
+  "bin": {
+    "ace-kit": "./install.sh"
+  },
+  "keywords": [
+    "ace-kit",
+    "context-engineering",
+    "ai-coding",
+    "agentskills",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "cursor",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/ace-kit.git"
+  },
+  "files": [
+    "install.sh",
+    "skills/",
+    "hooks/",
+    "commands/",
+    "templates/",
+    "README.md"
+  ]
+}

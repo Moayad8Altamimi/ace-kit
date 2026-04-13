@@ -1,0 +1,42 @@
+# Build artifacts
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+*.pyc
+venv/
+.venv/
+target/
+
+# Data files
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.secrets/
+credentials/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# ace-kit runtime files (read by hooks, not by agent)
+.ace-stats.json
+.ace-history.jsonl
+
+# Git
+.git/
+
+# Lock files (large, not useful for agent)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+Pipfile.lock
+poetry.lock

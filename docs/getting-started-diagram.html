@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ace-kit — How to Use</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0d1117; color: #c9d1d9; padding: 40px 20px;
+    min-height: 100vh;
+  }
+  h1 { text-align: center; font-size: 28px; margin-bottom: 8px; color: #58a6ff; }
+  .subtitle { text-align: center; color: #8b949e; margin-bottom: 48px; font-size: 16px; }
+
+  /* Flow container */
+  .flow { max-width: 800px; margin: 0 auto; position: relative; }
+
+  /* Section headers */
+  .phase {
+    text-align: center; font-size: 13px; font-weight: 600;
+    color: #8b949e; text-transform: uppercase; letter-spacing: 2px;
+    margin: 40px 0 16px;
+  }
+  .phase:first-child { margin-top: 0; }
+
+  /* Step boxes */
+  .step {
+    background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+    padding: 20px 24px; margin: 0 auto 0; max-width: 520px;
+    position: relative;
+  }
+  .step.highlight { border-color: #58a6ff; box-shadow: 0 0 20px rgba(88,166,255,0.1); }
+  .step.green { border-color: #3fb950; box-shadow: 0 0 20px rgba(63,185,80,0.1); }
+  .step.orange { border-color: #d29922; box-shadow: 0 0 20px rgba(210,153,34,0.1); }
+  .step.purple { border-color: #bc8cff; box-shadow: 0 0 20px rgba(188,140,255,0.1); }
+
+  .step-num {
+    display: inline-block; width: 28px; height: 28px; border-radius: 50%;
+    background: #58a6ff; color: #0d1117; font-weight: 700; font-size: 14px;
+    line-height: 28px; text-align: center; margin-right: 10px;
+  }
+  .step.green .step-num { background: #3fb950; }
+  .step.orange .step-num { background: #d29922; }
+  .step.purple .step-num { background: #bc8cff; }
+
+  .step-title { font-size: 18px; font-weight: 600; color: #f0f6fc; display: inline; }
+  .step-cmd {
+    display: block; background: #0d1117; border-radius: 6px; padding: 10px 14px;
+    margin: 12px 0 8px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 15px;
+    color: #79c0ff; border: 1px solid #21262d;
+  }
+  .step-desc { color: #8b949e; font-size: 14px; line-height: 1.5; }
+  .step-time {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    margin-top: 8px; font-weight: 600;
+  }
+  .free { background: #0d3320; color: #3fb950; }
+  .cheap { background: #2a1f00; color: #d29922; }
+  .once { background: #1a0d30; color: #bc8cff; }
+
+  /* Arrows */
+  .arrow {
+    text-align: center; padding: 8px 0; color: #30363d; font-size: 24px;
+    line-height: 1;
+  }
+  .arrow.decision { color: #d29922; font-size: 14px; padding: 12px 0; }
+
+  /* Decision diamond */
+  .decision-box {
+    max-width: 520px; margin: 0 auto; text-align: center;
+    padding: 14px 20px; background: #1c1508; border: 1px dashed #d29922;
+    border-radius: 8px; color: #d29922; font-size: 14px; font-weight: 500;
+  }
+
+  /* Branch paths */
+  .branches {
+    display: flex; gap: 16px; max-width: 520px; margin: 0 auto;
+  }
+  .branch {
+    flex: 1; background: #161b22; border: 1px solid #30363d; border-radius: 10px;
+    padding: 16px; text-align: center;
+  }
+  .branch-label { font-size: 12px; color: #8b949e; margin-bottom: 6px; }
+  .branch-cmd {
+    font-family: 'SF Mono', monospace; color: #79c0ff; font-size: 14px;
+    background: #0d1117; padding: 6px 10px; border-radius: 4px; display: inline-block;
+  }
+  .branch-note { font-size: 12px; color: #8b949e; margin-top: 6px; }
+
+  /* Daily commands grid */
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    max-width: 520px; margin: 0 auto;
+  }
+  .grid-item {
+    background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+    padding: 14px 16px; text-align: center;
+  }
+  .grid-cmd {
+    font-family: 'SF Mono', monospace; color: #79c0ff; font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .grid-what { color: #8b949e; font-size: 12px; }
+  .grid-item .step-time { margin-top: 6px; }
+
+  /* Auto section */
+  .auto-box {
+    max-width: 520px; margin: 0 auto; background: #0d2818;
+    border: 1px solid #238636; border-radius: 10px; padding: 20px;
+  }
+  .auto-title { color: #3fb950; font-weight: 600; font-size: 16px; margin-bottom: 10px; }
+  .auto-list { list-style: none; }
+  .auto-list li {
+    color: #8b949e; font-size: 13px; padding: 4px 0;
+    padding-left: 20px; position: relative;
+  }
+  .auto-list li::before { content: ""; position: absolute; left: 0; top: 10px; }
+
+  /* Legend */
+  .legend {
+    max-width: 520px; margin: 48px auto 0; padding: 16px 20px;
+    background: #161b22; border-radius: 8px; border: 1px solid #30363d;
+  }
+  .legend-title { font-size: 13px; color: #8b949e; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .legend-items { display: flex; gap: 20px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-blue { background: #58a6ff; }
+  .dot-green { background: #3fb950; }
+  .dot-orange { background: #d29922; }
+  .dot-purple { background: #bc8cff; }
+
+  /* Flow diagram */
+  .flow-diagram {
+    max-width: 700px; margin: 48px auto 0;
+  }
+  .flow-diagram h2 { text-align: center; color: #58a6ff; font-size: 20px; margin-bottom: 24px; }
+  .hook-flow {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; flex-wrap: wrap; padding: 20px;
+    background: #161b22; border-radius: 12px; border: 1px solid #30363d;
+  }
+  .hook-node {
+    padding: 10px 16px; border-radius: 8px; font-size: 13px;
+    text-align: center; min-width: 120px;
+  }
+  .hook-arrow { color: #30363d; font-size: 20px; padding: 0 4px; }
+  .node-action { background: #1a1a2e; border: 1px solid #58a6ff; color: #79c0ff; }
+  .node-detect { background: #0d2818; border: 1px solid #238636; color: #3fb950; }
+  .node-block { background: #2a0d0d; border: 1px solid #f85149; color: #f85149; }
+  .node-fix { background: #2a1f00; border: 1px solid #d29922; color: #d29922; }
+  .node-ok { background: #0d2818; border: 1px solid #3fb950; color: #3fb950; }
+  .hook-label { font-size: 11px; color: #8b949e; text-align: center; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<h1>ace-kit</h1>
+<p class="subtitle">How to use it — a visual guide</p>
+
+<div class="flow">
+
+  <!-- PHASE 1: INSTALL -->
+  <div class="phase">Step 1 — Install (one time)</div>
+
+  <div class="step highlight">
+    <span class="step-num">1</span>
+    <div class="step-title">Install ace-kit</div>
+    <code class="step-cmd">cd ace-kit && bash install.sh</code>
+    <div class="step-desc">Copies skills, hooks, and commands to ~/.claude/</div>
+    <span class="step-time once">one time</span>
+  </div>
+
+  <div class="arrow">&#8595;</div>
+
+  <!-- PHASE 2: SETUP PROJECT -->
+  <div class="phase">Step 2 — Set up your project (one time per project)</div>
+
+  <div class="decision-box">Do you already have code in this project?</div>
+
+  <div class="arrow decision">&#8595;</div>
+
+  <div class="branches">
+    <div class="branch" style="border-color: #58a6ff;">
+      <div class="branch-label">Yes, existing project</div>
+      <div class="branch-cmd">/ace_bootstrap</div>
+      <div class="branch-note">Scans your code, generates CLAUDE.md</div>
+    </div>
+    <div class="branch" style="border-color: #bc8cff;">
+      <div class="branch-label">No, starting fresh</div>
+      <div class="branch-cmd">/ace_init</div>
+      <div class="branch-note">Asks questions, sets up from scratch</div>
+    </div>
+  </div>
+
+  <div class="arrow">&#8595;</div>
+
+  <div class="step green">
+    <span class="step-num">2</span>
+    <div class="step-title">Check your setup</div>
+    <code class="step-cmd">/ace_doctor</code>
+    <div class="step-desc">Scores your CLAUDE.md health. Aim for 80+. It tells you what to fix.</div>
+    <span class="step-time free">free — 0 tokens</span>
+  </div>
+
+  <div class="arrow">&#8595;</div>
+
+  <div class="step green" style="text-align: center; padding: 16px;">
+    <div style="font-size: 18px; color: #3fb950; font-weight: 600;">You're set up. Start coding.</div>
+    <div class="step-desc" style="margin-top: 6px;">The AI now knows your project. It will make fewer mistakes and ask fewer questions.</div>
+  </div>
+
+  <!-- PHASE 3: DAILY USE -->
+  <div class="phase">Step 3 — Use daily (while coding)</div>
+
+  <div class="grid">
+    <div class="grid-item">
+      <div class="grid-cmd">/ace_status</div>
+      <div class="grid-what">Where am I? Files, git, health</div>
+      <span class="step-time free">free</span>
+    </div>
+    <div class="grid-item">
+      <div class="grid-cmd">/ace_todos</div>
+      <div class="grid-what">Find TODO / FIXME in code</div>
+      <span class="step-time free">free</span>
+    </div>
+    <div class="grid-item">
+      <div class="grid-cmd">/ace_doctor</div>
+      <div class="grid-what">Are my docs still accurate?</div>
+      <span class="step-time free">free</span>
+    </div>
+    <div class="grid-item">
+      <div class="grid-cmd">/ace_savings</div>
+      <div class="grid-what">How many tokens am I saving?</div>
+      <span class="step-time free">free</span>
+    </div>
+    <div class="grid-item">
+      <div class="grid-cmd">/ace_adr</div>
+      <div class="grid-what">Record an architecture decision</div>
+      <span class="step-time cheap">~300 tokens</span>
+    </div>
+    <div class="grid-item">
+      <div class="grid-cmd">/ace_checkpoint</div>
+      <div class="grid-what">Save progress before closing</div>
+      <span class="step-time cheap">~200 tokens</span>
+    </div>
+  </div>
+
+  <div class="arrow">&#8595;</div>
+
+  <div class="step orange">
+    <span class="step-num" style="background: #d29922;">!</span>
+    <div class="step-title">End of session</div>
+    <code class="step-cmd">/ace_checkpoint</code>
+    <div class="step-desc">Saves your progress so the next session picks up where you left off.</div>
+    <span class="step-time cheap">~200 tokens</span>
+  </div>
+
+  <!-- PHASE 4: AUTO -->
+  <div class="phase">What happens automatically</div>
+
+  <div class="auto-box">
+    <div class="auto-title">These run without you doing anything:</div>
+    <ul class="auto-list">
+      <li>When you edit code that adds a dependency, new route, or migration...</li>
+      <li>The <strong style="color:#3fb950">doc-sync hook</strong> detects the change</li>
+      <li>The <strong style="color:#f85149">doc-sync guard</strong> blocks further code edits</li>
+      <li>You update CLAUDE.md or docs &rarr; block clears automatically</li>
+      <li>Result: your docs always match your code</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Hook flow diagram -->
+<div class="flow-diagram">
+  <h2>How auto-sync works</h2>
+  <div class="hook-flow">
+    <div>
+      <div class="hook-node node-action">You write code</div>
+      <div class="hook-label">Write / Edit / Bash</div>
+    </div>
+    <span class="hook-arrow">&rarr;</span>
+    <div>
+      <div class="hook-node node-detect">Detect hook</div>
+      <div class="hook-label">checks what changed</div>
+    </div>
+    <span class="hook-arrow">&rarr;</span>
+    <div>
+      <div class="hook-node node-block">Guard blocks</div>
+      <div class="hook-label">no more code until</div>
+    </div>
+    <span class="hook-arrow">&rarr;</span>
+    <div>
+      <div class="hook-node node-fix">You update docs</div>
+      <div class="hook-label">CLAUDE.md / ADR</div>
+    </div>
+    <span class="hook-arrow">&rarr;</span>
+    <div>
+      <div class="hook-node node-ok">Unblocked</div>
+      <div class="hook-label">keep coding</div>
+    </div>
+  </div>
+</div>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-title">Cost legend</div>
+  <div class="legend-items">
+    <div class="legend-item"><div class="legend-dot dot-green"></div> <span class="step-time free">free</span> = runs as bash, no AI cost</div>
+    <div class="legend-item"><div class="legend-dot dot-orange"></div> <span class="step-time cheap">cheap</span> = under 500 tokens</div>
+    <div class="legend-item"><div class="legend-dot dot-purple"></div> <span class="step-time once">one time</span> = setup only</div>
+  </div>
+</div>
+
+<div style="text-align: center; margin-top: 48px; color: #30363d; font-size: 13px;">
+  Run <code style="color: #58a6ff;">/ace_help</code> anytime for the full command list
+</div>
+
+</body>
+</html>
